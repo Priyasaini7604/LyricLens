@@ -1,24 +1,67 @@
 import os
 import re
 import nltk
-from nltk.sentiment.vader import SentimentIntensityAnalyzer
-from nltk.tokenize import word_tokenize
-from nltk.corpus import stopwords
 import logging
 import random
 
-# Initialize NLTK components
-try:
-    nltk.data.find('tokenizers/punkt')
-    nltk.data.find('corpora/stopwords')
-    nltk.data.find('sentiment/vader_lexicon.zip')
-except LookupError:
-    nltk.download('punkt')
-    nltk.download('stopwords')
-    nltk.download('vader_lexicon')
+# Initialize NLTK components - download required data first
+print("Downloading NLTK data in lyrics_analyzer.py...")
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('vader_lexicon')
 
-sentiment_analyzer = SentimentIntensityAnalyzer()
-stop_words = set(stopwords.words('english'))
+# Only import NLTK modules after downloading the data
+try:
+    from nltk.sentiment.vader import SentimentIntensityAnalyzer
+    from nltk.tokenize import word_tokenize
+    from nltk.corpus import stopwords
+    
+    sentiment_analyzer = SentimentIntensityAnalyzer()
+    stop_words = set(stopwords.words('english'))
+    print("NLTK components initialized successfully.")
+except Exception as e:
+    print(f"Error initializing NLTK components: {str(e)}")
+    logging.error(f"Error initializing NLTK components: {str(e)}")
+    
+    # Fallback sentiment analyzer if VADER is not available
+    class SimpleSentimentAnalyzer:
+        def polarity_scores(self, text):
+            # Very simple sentiment analysis - just count positive and negative words
+            positive_words = ['good', 'great', 'happy', 'love', 'joy', 'wonderful', 'peace']
+            negative_words = ['bad', 'sad', 'hate', 'pain', 'terrible', 'awful', 'angry']
+            
+            text_lower = text.lower()
+            words = re.findall(r'\b\w+\b', text_lower)
+            
+            pos_count = sum(1 for word in words if word in positive_words)
+            neg_count = sum(1 for word in words if word in negative_words)
+            
+            total = len(words) if words else 1
+            compound = (pos_count - neg_count) / total
+            
+            return {'compound': compound}
+    
+    sentiment_analyzer = SimpleSentimentAnalyzer()
+    
+    # Fallback stopwords if NLTK stopwords not available
+    stop_words = set(['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', 
+                      'your', 'yours', 'yourself', 'yourselves', 'he', 'him', 'his', 
+                      'himself', 'she', 'her', 'hers', 'herself', 'it', 'its', 'itself', 
+                      'they', 'them', 'their', 'theirs', 'themselves', 'what', 'which', 
+                      'who', 'whom', 'this', 'that', 'these', 'those', 'am', 'is', 'are', 
+                      'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'having', 
+                      'do', 'does', 'did', 'doing', 'a', 'an', 'the', 'and', 'but', 'if', 
+                      'or', 'because', 'as', 'until', 'while', 'of', 'at', 'by', 'for', 
+                      'with', 'about', 'against', 'between', 'into', 'through', 'during', 
+                      'before', 'after', 'above', 'below', 'to', 'from', 'up', 'down', 'in', 
+                      'out', 'on', 'off', 'over', 'under', 'again', 'further', 'then', 'once'])
+    
+    # Simplified word tokenizer
+    def simple_word_tokenize(text):
+        return re.findall(r'\b\w+\b', text.lower())
+    
+    word_tokenize = simple_word_tokenize
+    print("Using fallback sentiment analyzer and tokenizer.")
 
 def parse_lyrics_file(filepath):
     """Parse a lyrics file and extract metadata and content."""

@@ -12,21 +12,8 @@ from lyrics_analyzer import get_lyrics, search_lyrics, get_emotion_based_suggest
 # Set up logging
 logging.basicConfig(level=logging.DEBUG)
 
-# Download required NLTK data - ensuring we have all needed resources
-try:
-    # Force download all required NLTK data packages regardless of whether they appear to exist
-    print("Downloading NLTK data packages...")
-    nltk.download('punkt', quiet=False)
-    nltk.download('stopwords', quiet=False)
-    nltk.download('vader_lexicon', quiet=False)
-    # Check that downloads were successful
-    nltk.data.find('tokenizers/punkt')
-    nltk.data.find('corpora/stopwords')
-    nltk.data.find('sentiment/vader_lexicon')
-    print("NLTK data packages successfully downloaded and verified.")
-except Exception as e:
-    print(f"Error downloading NLTK data: {str(e)}")
-    logging.error(f"Error downloading NLTK data: {str(e)}")
+# We've moved NLTK data downloading to lyrics_analyzer.py
+# NLTK data will be downloaded there and fallback implementations will be used if needed
 
 class Base(DeclarativeBase):
     pass
