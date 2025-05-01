@@ -78,19 +78,30 @@ def get_lyrics(filename, lyrics_folder):
 def search_lyrics(query, lyrics_folder):
     """Search lyrics files for the given query."""
     results = []
-    query = query.lower()
     
-    for filename in os.listdir(lyrics_folder):
-        if filename.endswith('.txt'):
-            filepath = os.path.join(lyrics_folder, filename)
-            lyrics_data = parse_lyrics_file(filepath)
-            
-            if lyrics_data:
-                # Check if query appears in title, artist, or lyrics content
-                if (query in lyrics_data['title'].lower() or 
-                    query in lyrics_data['artist'].lower() or 
-                    query in lyrics_data['content'].lower()):
-                    results.append(lyrics_data)
+    try:
+        if not query or not os.path.exists(lyrics_folder):
+            logging.warning(f"Invalid search parameters: query='{query}', lyrics_folder='{lyrics_folder}'")
+            return results
+        
+        query = query.lower()
+        
+        for filename in os.listdir(lyrics_folder):
+            if filename.endswith('.txt'):
+                try:
+                    filepath = os.path.join(lyrics_folder, filename)
+                    lyrics_data = parse_lyrics_file(filepath)
+                    
+                    if lyrics_data:
+                        # Check if query appears in title, artist, or lyrics content
+                        if (query in lyrics_data['title'].lower() or 
+                            query in lyrics_data['artist'].lower() or 
+                            query in lyrics_data['content'].lower()):
+                            results.append(lyrics_data)
+                except Exception as e:
+                    logging.error(f"Error processing file {filename} during search: {str(e)}")
+    except Exception as e:
+        logging.error(f"Error during lyrics search: {str(e)}")
     
     return results
 
@@ -110,42 +121,51 @@ def get_keywords(text, num_keywords=10):
 
 def get_emotion_based_suggestions(lyrics_content, lyrics_folder, max_suggestions=5):
     """Get song suggestions based on emotional similarity."""
-    if not lyrics_content:
-        return []
-    
-    # Get sentiment score for the input lyrics
-    input_sentiment = get_sentiment_score(lyrics_content)
-    input_keywords = set(get_keywords(lyrics_content))
-    
     suggestions = []
     
-    for filename in os.listdir(lyrics_folder):
-        if filename.endswith('.txt'):
-            filepath = os.path.join(lyrics_folder, filename)
-            lyrics_data = parse_lyrics_file(filepath)
-            
-            if lyrics_data and lyrics_data['content'] != lyrics_content:
-                # Calculate sentiment difference
-                sentiment_diff = abs(lyrics_data['sentiment_score'] - input_sentiment)
-                
-                # Calculate keyword overlap
-                suggestion_keywords = set(get_keywords(lyrics_data['content']))
-                keyword_overlap = len(input_keywords.intersection(suggestion_keywords))
-                
-                # Score is a combination of sentiment similarity and keyword overlap
-                score = (1 - sentiment_diff) + (keyword_overlap / 10)
-                
-                suggestions.append({
-                    'filename': lyrics_data['filename'],
-                    'title': lyrics_data['title'],
-                    'artist': lyrics_data['artist'],
-                    'score': score,
-                    'sentiment_score': lyrics_data['sentiment_score']
-                })
-    
-    # Sort by score and return top suggestions
-    suggestions.sort(key=lambda x: x['score'], reverse=True)
-    return suggestions[:max_suggestions]
+    try:
+        if not lyrics_content or not os.path.exists(lyrics_folder):
+            logging.warning(f"Invalid parameters for emotion suggestions: content length={len(lyrics_content) if lyrics_content else 0}, folder={lyrics_folder}")
+            return suggestions
+        
+        # Get sentiment score for the input lyrics
+        input_sentiment = get_sentiment_score(lyrics_content)
+        input_keywords = set(get_keywords(lyrics_content))
+        logging.debug(f"Input sentiment: {input_sentiment}, keywords: {input_keywords}")
+        
+        for filename in os.listdir(lyrics_folder):
+            if filename.endswith('.txt'):
+                try:
+                    filepath = os.path.join(lyrics_folder, filename)
+                    lyrics_data = parse_lyrics_file(filepath)
+                    
+                    if lyrics_data and lyrics_data['content'] != lyrics_content:
+                        # Calculate sentiment difference
+                        sentiment_diff = abs(lyrics_data['sentiment_score'] - input_sentiment)
+                        
+                        # Calculate keyword overlap
+                        suggestion_keywords = set(get_keywords(lyrics_data['content']))
+                        keyword_overlap = len(input_keywords.intersection(suggestion_keywords))
+                        
+                        # Score is a combination of sentiment similarity and keyword overlap
+                        score = (1 - sentiment_diff) + (keyword_overlap / 10)
+                        
+                        suggestions.append({
+                            'filename': lyrics_data['filename'],
+                            'title': lyrics_data['title'],
+                            'artist': lyrics_data['artist'],
+                            'score': score,
+                            'sentiment_score': lyrics_data['sentiment_score']
+                        })
+                except Exception as e:
+                    logging.error(f"Error processing file {filename} for suggestions: {str(e)}")
+        
+        # Sort by score and return top suggestions
+        suggestions.sort(key=lambda x: x['score'], reverse=True)
+        return suggestions[:max_suggestions]
+    except Exception as e:
+        logging.error(f"Error generating emotion-based suggestions: {str(e)}")
+        return suggestions
 
 def get_trending_songs(lyrics_folder, count=10):
     """Get a list of trending songs (for demonstration, just returns random songs)."""

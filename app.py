@@ -1,5 +1,6 @@
 import os
 import logging
+import sys
 from flask import Flask, render_template, request, jsonify, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
@@ -11,10 +12,21 @@ from lyrics_analyzer import get_lyrics, search_lyrics, get_emotion_based_suggest
 # Set up logging
 logging.basicConfig(level=logging.DEBUG)
 
-# Download required NLTK data
-nltk.download('punkt')
-nltk.download('stopwords')
-nltk.download('vader_lexicon')
+# Download required NLTK data - ensuring we have all needed resources
+try:
+    # Force download all required NLTK data packages regardless of whether they appear to exist
+    print("Downloading NLTK data packages...")
+    nltk.download('punkt', quiet=False)
+    nltk.download('stopwords', quiet=False)
+    nltk.download('vader_lexicon', quiet=False)
+    # Check that downloads were successful
+    nltk.data.find('tokenizers/punkt')
+    nltk.data.find('corpora/stopwords')
+    nltk.data.find('sentiment/vader_lexicon')
+    print("NLTK data packages successfully downloaded and verified.")
+except Exception as e:
+    print(f"Error downloading NLTK data: {str(e)}")
+    logging.error(f"Error downloading NLTK data: {str(e)}")
 
 class Base(DeclarativeBase):
     pass
@@ -23,11 +35,21 @@ db = SQLAlchemy(model_class=Base)
 
 # Create the app
 app = Flask(__name__)
-app.secret_key = os.environ.get("SESSION_SECRET")
+app.secret_key = os.environ.get("SESSION_SECRET", "development_secret_key")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # Configure the database
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+# Use PostgreSQL if DATABASE_URL is available, otherwise fallback to SQLite for local development
+db_url = os.environ.get("DATABASE_URL")
+if not db_url:
+    # For local development in VS Code, use SQLite
+    base_dir = os.path.abspath(os.path.dirname(__file__))
+    db_url = 'sqlite:///' + os.path.join(base_dir, 'lyrics.db')
+    logging.info(f"Using SQLite database at {db_url}")
+else:
+    logging.info("Using PostgreSQL database")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
