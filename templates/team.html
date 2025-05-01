@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - LyricVerse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="LyricVerse Logo">
+                <h1>LyricVerse</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/search">Search</a></li>
+                <li><a href="/trending">Trending</a></li>
+                <li><a href="/artists">Artists</a></li>
+                <li><a href="/team">Team</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Team Section -->
+    <section class="container team-section">
+        <div class="glass-card">
+            <h2>Meet Our Team</h2>
+            <p>The passionate people behind LyricVerse who work tirelessly to provide you with the best lyrics experience.</p>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="glass-card team-card">
+                    <div class="team-image">
+                        <!-- Using Font Awesome for placeholder profile image -->
+                        <i class="fas fa-user" style="font-size: 5rem; color: white;"></i>
+                    </div>
+                    <h3 class="member-name">Alex Johnson</h3>
+                    <p class="member-role">Lead Developer</p>
+                    <p class="member-bio">Alex is a full-stack developer with a passion for music and technology. With over 5 years of experience, he leads the technical development of LyricVerse.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="glass-card team-card">
+                    <div class="team-image">
+                        <i class="fas fa-user" style="font-size: 5rem; color: white;"></i>
+                    </div>
+                    <h3 class="member-name">Sophia Chen</h3>
+                    <p class="member-role">NLP Specialist</p>
+                    <p class="member-bio">Sophia is our language processing expert with a background in computational linguistics. She designs the emotional analysis algorithms that power our song recommendations.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="glass-card team-card">
+                    <div class="team-image">
+                        <i class="fas fa-user" style="font-size: 5rem; color: white;"></i>
+                    </div>
+                    <h3 class="member-name">Marcus Williams</h3>
+                    <p class="member-role">UI/UX Designer</p>
+                    <p class="member-bio">Marcus brings LyricVerse to life with his stunning visual designs and user experience expertise. He's responsible for the beautiful glassmorphism interface you're enjoying right now.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Our Mission -->
+    <section class="container">
+        <div class="glass-card">
+            <h2>Our Mission</h2>
+            <p>At LyricVerse, we believe that music is a universal language that connects people through emotions and shared experiences. Our mission is to provide a platform where music lovers can explore lyrics, discover new songs based on emotional connections, and deepen their appreciation for the art of songwriting.</p>
+            <p style="margin-top: 1rem;">We're constantly working to improve our emotional analysis algorithms and expand our lyrics database to offer you the most comprehensive and intuitive lyrics experience possible.</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="LyricVerse Logo" style="height: 40px;">
+                <h1 style="font-size: 1.2rem;">LyricVerse</h1>
+            </div>
+            <p>Your destination for music lyrics and emotional analysis.</p>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/search">Search</a>
+                <a href="/trending">Trending</a>
+                <a href="/artists">Artists</a>
+                <a href="/team">Team</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <p class="copyright">&copy; 2023 LyricVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
