@@ -26,7 +26,7 @@ class LyricsFileHandler(FileSystemEventHandler):
             self._remove_from_database(event.src_path)
             
     def _update_lyrics_database(self, filepath):
-        from models import Lyric
+        from models import Lyrics
         from app import db
         
         with self.app.app_context():
@@ -36,7 +36,7 @@ class LyricsFileHandler(FileSystemEventHandler):
                     filename = os.path.basename(filepath)
                     
                     # Check if this lyrics file already exists in the database
-                    existing_lyric = Lyric.query.filter_by(filename=filename).first()
+                    existing_lyric = Lyrics.query.filter_by(filename=filename).first()
                     
                     if existing_lyric:
                         # Update existing record
@@ -44,14 +44,23 @@ class LyricsFileHandler(FileSystemEventHandler):
                         existing_lyric.artist = lyrics_data['artist']
                         existing_lyric.content = lyrics_data['content']
                         existing_lyric.sentiment_score = lyrics_data['sentiment_score']
+                        # Set a default emotion
+                        if not existing_lyric.emotions:
+                            emotion = 'happy' if lyrics_data['sentiment_score'] > 0 else 'sad'
+                            existing_lyric.emotions = emotion
                     else:
+                        # Determine a simple emotion based on sentiment score
+                        emotion = 'happy' if lyrics_data['sentiment_score'] > 0 else 'sad'
+                        
                         # Create new record
-                        new_lyric = Lyric(
+                        new_lyric = Lyrics(
                             filename=filename,
                             title=lyrics_data['title'],
                             artist=lyrics_data['artist'],
                             content=lyrics_data['content'],
-                            sentiment_score=lyrics_data['sentiment_score']
+                            sentiment_score=lyrics_data['sentiment_score'],
+                            emotions=emotion,
+                            views=0
                         )
                         db.session.add(new_lyric)
                     
@@ -62,13 +71,13 @@ class LyricsFileHandler(FileSystemEventHandler):
                 db.session.rollback()
     
     def _remove_from_database(self, filepath):
-        from models import Lyric
+        from models import Lyrics
         from app import db
         
         with self.app.app_context():
             try:
                 filename = os.path.basename(filepath)
-                Lyric.query.filter_by(filename=filename).delete()
+                Lyrics.query.filter_by(filename=filename).delete()
                 db.session.commit()
                 logging.info(f"Successfully removed {filename} from database")
             except Exception as e:

@@ -210,26 +210,70 @@ def get_emotion_based_suggestions(lyrics_content, lyrics_folder, max_suggestions
         logging.error(f"Error generating emotion-based suggestions: {str(e)}")
         return suggestions
 
-def get_trending_songs(lyrics_folder, count=10):
-    """Get a list of trending songs (for demonstration, just returns random songs)."""
-    all_songs = []
+def get_lyrics_content(filename):
+    """Get the content of a lyrics file given its filename."""
+    from app import app
     
-    for filename in os.listdir(lyrics_folder):
-        if filename.endswith('.txt'):
-            filepath = os.path.join(lyrics_folder, filename)
-            lyrics_data = parse_lyrics_file(filepath)
-            
-            if lyrics_data:
-                all_songs.append({
-                    'filename': lyrics_data['filename'],
-                    'title': lyrics_data['title'],
-                    'artist': lyrics_data['artist']
-                })
+    lyrics_folder = app.config["LYRICS_FOLDER"]
+    filepath = os.path.join(lyrics_folder, filename)
     
-    # If we have more songs than requested count, return a random selection
-    if len(all_songs) > count:
-        return random.sample(all_songs, count)
-    return all_songs
+    if os.path.exists(filepath):
+        with open(filepath, 'r', encoding='utf-8') as file:
+            return file.read()
+    return None
+
+def increment_view_count(lyrics_id):
+    """Increment the view count for a lyrics entry."""
+    from app import db
+    from models import Lyrics
+    
+    try:
+        lyrics = Lyrics.query.get(lyrics_id)
+        if lyrics:
+            lyrics.views = (lyrics.views or 0) + 1
+            db.session.commit()
+            return True
+    except Exception as e:
+        logging.error(f"Error incrementing view count: {str(e)}")
+        db.session.rollback()
+    return False
+
+def find_similar_songs(emotion, exclude_id=None, limit=5):
+    """Find songs with similar emotions."""
+    from models import Lyrics
+    
+    try:
+        query = Lyrics.query.filter(Lyrics.emotions.like(f'%{emotion}%'))
+        if exclude_id:
+            query = query.filter(Lyrics.id != exclude_id)
+        
+        similar_songs = query.order_by(Lyrics.views.desc()).limit(limit).all()
+        return [song.to_dict() for song in similar_songs]
+    except Exception as e:
+        logging.error(f"Error finding similar songs: {str(e)}")
+        return []
+
+def get_trending_songs(count=10):
+    """Get a list of trending songs based on view count."""
+    from models import Lyrics
+    
+    try:
+        trending_songs = Lyrics.query.order_by(Lyrics.views.desc()).limit(count).all()
+        return [song.to_dict() for song in trending_songs]
+    except Exception as e:
+        logging.error(f"Error getting trending songs: {str(e)}")
+        return []
+        
+def get_recent_songs(count=10):
+    """Get a list of recently added songs."""
+    from models import Lyrics
+    
+    try:
+        recent_songs = Lyrics.query.order_by(Lyrics.last_updated.desc()).limit(count).all()
+        return [song.to_dict() for song in recent_songs]
+    except Exception as e:
+        logging.error(f"Error getting recent songs: {str(e)}")
+        return []
 
 def get_artists(lyrics_folder):
     """Get a list of all artists with their songs."""
