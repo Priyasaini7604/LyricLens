@@ -46,6 +46,16 @@ function initApp() {
 }
 
 function fetchStats() {
+    // Check if stats elements exist before making the API call
+    const statLyrics = document.getElementById('stat-lyrics');
+    const statArtists = document.getElementById('stat-artists');
+    const statViews = document.getElementById('stat-views');
+    
+    // Skip API call if none of the elements exist
+    if (!statLyrics && !statArtists && !statViews) {
+        return;
+    }
+    
     // Fetch site statistics and update the UI
     fetch('/api/stats')
         .then(response => {
@@ -55,10 +65,16 @@ function fetchStats() {
             return response.json();
         })
         .then(data => {
-            // Update statistics display
-            document.getElementById('stat-lyrics').textContent = data.lyrics_count;
-            document.getElementById('stat-artists').textContent = data.artists_count;
-            document.getElementById('stat-views').textContent = formatNumber(data.views_count);
+            // Update statistics display if elements exist
+            if (statLyrics) {
+                statLyrics.textContent = data.lyrics_count || 0;
+            }
+            if (statArtists) {
+                statArtists.textContent = data.artists_count || 0;
+            }
+            if (statViews) {
+                statViews.textContent = formatNumber(data.views_count || 0);
+            }
         })
         .catch(error => {
             console.error('Error fetching stats:', error);
@@ -91,6 +107,14 @@ function initSmoothScroll() {
 }
 
 function initTrendingSection() {
+    // Check if trending container exists before making the API call
+    const trendingContainer = document.querySelector('.trending-container');
+    const sliderContainer = document.querySelector('.trending-slider');
+    
+    if (!trendingContainer || !sliderContainer) {
+        return;
+    }
+    
     // Fetch trending songs
     fetch('/api/trending?limit=10')
         .then(response => {
@@ -101,13 +125,12 @@ function initTrendingSection() {
         })
         .then(songs => {
             if (songs.length === 0) {
-                document.querySelector('.trending-container').innerHTML = 
+                trendingContainer.innerHTML = 
                     '<p class="text-center">No trending songs available yet.</p>';
                 return;
             }
             
             // Create the trending slider
-            const sliderContainer = document.querySelector('.trending-slider');
             sliderContainer.innerHTML = '';
             
             songs.forEach(song => {
@@ -120,7 +143,7 @@ function initTrendingSection() {
         })
         .catch(error => {
             console.error('Error fetching trending songs:', error);
-            document.querySelector('.trending-container').innerHTML = 
+            trendingContainer.innerHTML = 
                 '<p class="text-center">Error loading trending songs. Please try again later.</p>';
         });
 }
@@ -255,6 +278,13 @@ function closeModal() {
 }
 
 function initArtistsSection() {
+    // Check if artists grid exists before making the API call
+    const artistsGrid = document.querySelector('.artists-grid');
+    
+    if (!artistsGrid) {
+        return;
+    }
+    
     // Fetch artists data
     fetch('/api/artists')
         .then(response => {
@@ -264,25 +294,27 @@ function initArtistsSection() {
             return response.json();
         })
         .then(artists => {
-            if (artists.length === 0) {
-                document.querySelector('.artists-grid').innerHTML = 
+            if (!artists || artists.length === 0) {
+                artistsGrid.innerHTML = 
                     '<p class="text-center">No artists available yet.</p>';
                 return;
             }
             
             // Create the artists grid
-            const artistsGrid = document.querySelector('.artists-grid');
             artistsGrid.innerHTML = '';
             
             artists.forEach(artist => {
                 const card = document.createElement('div');
                 card.className = 'artist-card glass';
                 
+                // If image_url is not available, use a default placeholder
+                const imageUrl = artist.image_url || 'https://via.placeholder.com/150?text=Artist';
+                
                 card.innerHTML = `
-                    <img src="${artist.image_url}" alt="${artist.name}" class="artist-image">
+                    <img src="${imageUrl}" alt="${artist.name}" class="artist-image">
                     <div class="artist-info">
-                        <h3 class="artist-name">${artist.name}</h3>
-                        <p class="artist-bio">${artist.bio}</p>
+                        <h3 class="artist-name">${artist.name || 'Unknown Artist'}</h3>
+                        <p class="artist-bio">${artist.bio || 'No bio available'}</p>
                     </div>
                 `;
                 
@@ -291,7 +323,7 @@ function initArtistsSection() {
         })
         .catch(error => {
             console.error('Error fetching artists:', error);
-            document.querySelector('.artists-grid').innerHTML = 
+            artistsGrid.innerHTML = 
                 '<p class="text-center">Error loading artists. Please try again later.</p>';
         });
 }
