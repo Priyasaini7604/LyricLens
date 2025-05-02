@@ -1,132 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LyricVerse - Discover Music Lyrics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">
-                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="LyricVerse Logo">
-                <h1>LyricVerse</h1>
-            </div>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/search">Search</a></li>
-                <li><a href="/trending">Trending</a></li>
-                <li><a href="/artists">Artists</a></li>
-                <li><a href="/team">Team</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-            <button class="mobile-menu-btn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-    
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Find the Perfect Lyrics</h1>
-        <p>Discover lyrics from your favorite songs and explore music that matches your emotions.</p>
-        <form class="search-bar search-form" action="/search" method="GET">
-            <input type="text" name="q" placeholder="Search for lyrics or artists...">
-            <button type="submit"><i class="fas fa-search"></i></button>
-        </form>
-        <div class="animation-wave"></div>
-    </section>
-    
-    <!-- Features Section -->
-    <section class="container">
-        <div class="glass-card">
-            <h2>Explore Our Features</h2>
-            <p>Discover what makes LyricVerse the perfect place to explore music lyrics.</p>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
-                <div>
-                    <h3><i class="fas fa-search"></i> Powerful Search</h3>
-                    <p>Find lyrics by song title, artist name, or specific words in the lyrics.</p>
-                </div>
-                <div>
-                    <h3><i class="fas fa-brain"></i> Emotion Analysis</h3>
-                    <p>Our AI analyzes lyrics to suggest songs with similar emotional themes.</p>
-                </div>
-                <div>
-                    <h3><i class="fas fa-chart-line"></i> Trending Songs</h3>
-                    <p>Stay updated with the most popular songs and lyrics.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Quick Links -->
-    <section class="container">
-        <div class="glass-card">
-            <h2>Quick Navigation</h2>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-                <a href="/search" style="text-decoration: none;">
-                    <div style="text-align: center; padding: 1.5rem; border-radius: 10px; background: rgba(255,255,255,0.05); transition: transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)';">
-                        <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                        <h3>Search Lyrics</h3>
-                        <p>Find lyrics from your favorite songs</p>
-                    </div>
-                </a>
-                
-                <a href="/trending" style="text-decoration: none;">
-                    <div style="text-align: center; padding: 1.5rem; border-radius: 10px; background: rgba(255,255,255,0.05); transition: transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)';">
-                        <i class="fas fa-fire" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                        <h3>Trending Songs</h3>
-                        <p>Discover what's hot right now</p>
-                    </div>
-                </a>
-                
-                <a href="/artists" style="text-decoration: none;">
-                    <div style="text-align: center; padding: 1.5rem; border-radius: 10px; background: rgba(255,255,255,0.05); transition: transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)';">
-                        <i class="fas fa-microphone" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                        <h3>Artists</h3>
-                        <p>Browse artists and their songs</p>
-                    </div>
-                </a>
-                
-                <a href="/team" style="text-decoration: none;">
-                    <div style="text-align: center; padding: 1.5rem; border-radius: 10px; background: rgba(255,255,255,0.05); transition: transform 0.3s, background 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)';">
-                        <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                        <h3>Our Team</h3>
-                        <p>Meet the people behind LyricVerse</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
-                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="LyricVerse Logo" style="height: 40px;">
-                <h1 style="font-size: 1.2rem;">LyricVerse</h1>
-            </div>
-            <p>Your destination for music lyrics and emotional analysis.</p>
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/search">Search</a>
-                <a href="/trending">Trending</a>
-                <a href="/artists">Artists</a>
-                <a href="/team">Team</a>
-                <a href="/contact">Contact</a>
-            </div>
-            <p class="copyright">&copy; 2023 LyricVerse. All rights reserved.</p>
-        </div>
-    </footer>
+{% extends 'layout.html' %}
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
-</html>
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Find the Perfect Lyrics</h1>
+    <p>Discover lyrics from your favorite songs and explore music that matches your emotions.</p>
+    <form class="search-bar search-form" action="{{ url_for('search') }}" method="GET">
+        <input type="text" name="q" placeholder="Search for lyrics or artists...">
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+    <div class="animation-wave"></div>
+</section>
+
+<!-- Features Section -->
+<section class="container">
+    <div class="glass-card">
+        <h2>Explore Our Features</h2>
+        <p>Discover what makes LyricsMood the perfect place to explore music lyrics.</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3><i class="fas fa-search"></i> Powerful Search</h3>
+                <p>Find lyrics by song title, artist name, or specific words in the lyrics.</p>
+            </div>
+            <div class="feature-item">
+                <h3><i class="fas fa-brain"></i> Emotion Analysis</h3>
+                <p>Our AI analyzes lyrics to suggest songs with similar emotional themes.</p>
+            </div>
+            <div class="feature-item">
+                <h3><i class="fas fa-chart-line"></i> Trending Songs</h3>
+                <p>Stay updated with the most popular songs and lyrics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="container">
+    <div class="glass-card">
+        <h2>Quick Navigation</h2>
+        
+        <div class="quick-links">
+            <a href="{{ url_for('search') }}" class="quick-link-card">
+                <i class="fas fa-search"></i>
+                <h3>Search Lyrics</h3>
+                <p>Find lyrics from your favorite songs</p>
+            </a>
+            
+            <a href="{{ url_for('trending') }}" class="quick-link-card">
+                <i class="fas fa-fire"></i>
+                <h3>Trending Songs</h3>
+                <p>Discover what's hot right now</p>
+            </a>
+            
+            <a href="{{ url_for('artists') }}" class="quick-link-card">
+                <i class="fas fa-microphone"></i>
+                <h3>Artists</h3>
+                <p>Browse artists and their songs</p>
+            </a>
+            
+            <a href="{{ url_for('team') }}" class="quick-link-card">
+                <i class="fas fa-users"></i>
+                <h3>Our Team</h3>
+                <p>Meet the people behind LyricsMood</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
