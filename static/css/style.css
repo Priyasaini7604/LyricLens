@@ -1,8 +1,8 @@
 /* Global Variables */
 :root {
-    --primary-color: #8a2be2;
-    --secondary-color: #4b0082;
-    --accent-color: #ff4500;
+    --primary-color: #1DB954;    /* Spotify green */
+    --secondary-color: #121212;  /* Dark gray */
+    --accent-color: #E35A97;     /* Pink */
     --text-color: #f8f9fa;
     --dark-bg: rgba(16, 18, 27, 0.4);
     --card-bg: rgba(255, 255, 255, 0.1);
@@ -10,6 +10,7 @@
     --glass-border: rgba(255, 255, 255, 0.2);
     --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     --transition-speed: 0.3s;
+    --guitar-string-color: #D0CFCF; /* Silver color for guitar strings */
 }
 
 /* Base Styles */
@@ -22,7 +23,7 @@
 body {
     font-family: 'Poppins', sans-serif;
     color: var(--text-color);
-    background: linear-gradient(135deg, #121212, #2d1b4e);
+    background: linear-gradient(135deg, #121212, #2e7965);
     background-attachment: fixed;
     min-height: 100vh;
     line-height: 1.6;
@@ -324,6 +325,104 @@ nav {
     margin-top: auto;
 }
 
+/* Guitar Component */
+.guitar-container {
+    margin: 3rem auto;
+    max-width: 800px;
+    position: relative;
+}
+
+.guitar {
+    background: #70411f;  /* Guitar wood color */
+    height: 200px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.guitar::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: #0a0a0a;
+    border-radius: 50%;
+    border: 4px solid #8a6343;
+}
+
+.guitar-strings {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+    padding: 20px 0;
+    position: relative;
+}
+
+.guitar-string {
+    height: 3px;
+    background: var(--guitar-string-color);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.guitar-string:hover {
+    height: 4px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.guitar-string.active {
+    animation: pluck 0.5s ease;
+}
+
+.string-label {
+    position: absolute;
+    right: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+.frets {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    padding: 0 50px;
+}
+
+.fret {
+    width: 4px;
+    height: 100%;
+    background: #C0C0C0;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pluck {
+    0% {
+        height: 3px;
+        transform: translateY(0);
+    }
+    50% {
+        height: 5px;
+        transform: translateY(3px);
+    }
+    100% {
+        height: 3px;
+        transform: translateY(0);
+    }
+}
+
 /* Trending Section */
 .trending-section {
     margin: 4rem 0;
@@ -415,7 +514,7 @@ nav {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #8a2be2, #4b0082);
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
     opacity: 0.3;
     z-index: -1;
 }
