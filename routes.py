@@ -12,51 +12,7 @@ from lyrics_analyzer import (
 # Configure logging
 logger = logging.getLogger(__name__)
 
-# Initialize sample artists data
-def init_sample_artists():
-    try:
-        if Artist.query.count() == 0:
-            sample_artists = [
-                {
-                    "name": "Adele",
-                    "bio": "Adele Laurie Blue Adkins MBE is an English singer-songwriter known for her powerful vocals and emotional ballads.",
-                    "image_url": "https://cdn.pixabay.com/photo/2016/01/10/22/08/microphone-1132528_960_720.jpg"
-                },
-                {
-                    "name": "Ed Sheeran",
-                    "bio": "Edward Christopher Sheeran MBE is an English singer-songwriter, musician, and record producer known for his diverse musical style.",
-                    "image_url": "https://cdn.pixabay.com/photo/2016/11/19/13/57/guitar-1839387_960_720.jpg"
-                },
-                {
-                    "name": "Taylor Swift",
-                    "bio": "Taylor Alison Swift is an American singer-songwriter known for narrative songs about her personal life.",
-                    "image_url": "https://cdn.pixabay.com/photo/2017/11/11/21/55/girl-2940655_960_720.jpg"
-                },
-                {
-                    "name": "Drake",
-                    "bio": "Aubrey Drake Graham is a Canadian rapper, singer, and actor known for blending singing and rapping.",
-                    "image_url": "https://cdn.pixabay.com/photo/2017/11/02/20/31/guitars-2912447_960_720.jpg"
-                },
-                {
-                    "name": "Billie Eilish",
-                    "bio": "Billie Eilish Pirate Baird O'Connell is an American singer-songwriter known for her unique musical style.",
-                    "image_url": "https://cdn.pixabay.com/photo/2019/05/26/12/30/microphone-4230001_960_720.jpg"
-                }
-            ]
-            
-            for artist_data in sample_artists:
-                artist = Artist(**artist_data)
-                db.session.add(artist)
-            
-            db.session.commit()
-            logger.info("Sample artists initialized successfully")
-    except Exception as e:
-        logger.error(f"Error initializing sample artists: {str(e)}")
-        db.session.rollback()
 
-# Initialize sample artists when the app starts
-with app.app_context():
-    init_sample_artists()
 
 @app.route('/')
 def index():

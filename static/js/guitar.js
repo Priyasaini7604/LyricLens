@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         oscillator.frequency.value = frequency;
         
         // Set gain value to 0.5 (volume)
-        gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+        gainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
         
         // Schedule the note to start now and stop in 1 second
         oscillator.start();

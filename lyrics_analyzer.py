@@ -27,9 +27,9 @@ except Exception as e:
     class SimpleSentimentAnalyzer:
         def polarity_scores(self, text):
             # Very simple sentiment analysis - just count positive and negative words
-            positive_words = ['good', 'great', 'happy', 'love', 'joy', 'wonderful', 'peace']
-            negative_words = ['bad', 'sad', 'hate', 'pain', 'terrible', 'awful', 'angry']
-            
+            positive_words = ['good', 'great', 'happy', 'love', 'joy', 'wonderful', 'peace','amazing', 'brilliant', 'wonderful', 'incredible', 'fabulous', 'excellent', 'outstanding', 'fantastic', 'perfect', 'delightful', 'cheerful', 'happy', 'joyful', 'blessed', 'loving', 'optimistic', 'excited', 'thrilled', 'peaceful', 'grateful']
+            negative_words = ['bad', 'sad', 'hate', 'pain', 'terrible', 'awful', 'angry','horrible', 'awful', 'terrible', 'miserable', 'heartbreaking', 'depressing', 'hopeless', 'unbearable', 'desolate', 'worthless', 'disgusting', 'angry', 'frustrated', 'disappointed', 'agonizing', 'unhappy', 'dismal', 'painful', 'disturbing', 'toxic']
+
             text_lower = text.lower()
             words = re.findall(r'\b\w+\b', text_lower)
             

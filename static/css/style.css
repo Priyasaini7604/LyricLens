@@ -1,8 +1,8 @@
 /* Global Variables */
 :root {
-    --primary-color: #1DB954;    /* Spotify green */
+    --primary-color: #b7188f;    /* Spotify green */
     --secondary-color: #121212;  /* Dark gray */
-    --accent-color: #E35A97;     /* Pink */
+    --accent-color: #b80455;     /* Pink */
     --text-color: #f8f9fa;
     --dark-bg: rgba(16, 18, 27, 0.4);
     --card-bg: rgba(255, 255, 255, 0.1);
@@ -23,7 +23,7 @@
 body {
     font-family: 'Poppins', sans-serif;
     color: var(--text-color);
-    background: linear-gradient(135deg, #121212, #2e7965);
+    background: linear-gradient(135deg, #121212, #362e79);
     background-attachment: fixed;
     min-height: 100vh;
     line-height: 1.6;
@@ -564,7 +564,7 @@ nav {
     border-radius: 50%;
     margin: 0 auto 1rem;
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    display: flex;
+    display: var(--secondary-color);
     align-items: center;
     justify-content: center;
     overflow: hidden;
@@ -579,7 +579,7 @@ nav {
     transform: translate(-50%, -50%);
     width: 90%;
     height: 90%;
-    border-radius: 50%;
+    border-radius: 0%;
     border: 2px solid rgba(255,255,255,0.2);
 }
 
@@ -594,7 +594,7 @@ nav {
 
 .songs-list {
     margin-top: 1rem;
-    text-align: left;
+    text-align: center;
     max-height: 200px;
     overflow-y: auto;
     /* Scrollbar styling */
@@ -603,7 +603,7 @@ nav {
 }
 
 .songs-list::-webkit-scrollbar {
-    width: 5px;
+    width: 100px;
 }
 
 .songs-list::-webkit-scrollbar-track {
@@ -611,7 +611,7 @@ nav {
 }
 
 .songs-list::-webkit-scrollbar-thumb {
-    background-color: var(--primary-color);
+    background-color:black;
     border-radius: 10px;
 }
 

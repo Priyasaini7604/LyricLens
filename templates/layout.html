@@ -27,7 +27,7 @@
                     <circle cx="9" cy="7" r="1.5" fill="#E35A97"/>
                     <circle cx="15" cy="17" r="1.5" fill="#E35A97"/>
                 </svg>
-                <h1>LyricsMood</h1>
+                <h1>LyricVerse</h1>
             </div>
             
             <ul class="nav-links">
@@ -50,30 +50,6 @@
         {% block content %}{% endblock %}
     </div>
     
-    <!-- Lyrics Modal -->
-    <div id="lyrics-modal" class="lyrics-modal">
-        <div class="modal-content glass">
-            <button id="modal-close" class="modal-close">
-                <i class="fas fa-times"></i>
-            </button>
-            
-            <div class="lyrics-modal-header">
-                <h2 id="modal-title">Song Title</h2>
-                <div id="modal-artist" class="lyrics-card-artist">Artist Name</div>
-            </div>
-            
-            <div id="modal-content" class="lyrics-modal-content">
-                Loading lyrics...
-            </div>
-            
-            <div id="similar-songs-section" class="similar-songs">
-                <h4>Similar Songs You Might Like</h4>
-                <div id="similar-songs-list" class="similar-songs-list">
-                    <!-- Similar songs will be loaded here -->
-                </div>
-            </div>
-        </div>
-    </div>
     
     <!-- Footer - Only included in home page -->
     {% if request.path == '/' %}
@@ -101,7 +77,7 @@
                 </div>
                 
                 <div class="footer-copyright">
-                    &copy; 2023 LyricsMood. All rights reserved.
+                    &copy; 2025 LyricVerse. All rights reserved.
                 </div>
             </div>
         </div>
